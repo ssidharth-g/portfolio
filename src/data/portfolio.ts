@@ -2,7 +2,7 @@
   ALL SITE CONTENT AND PROJECT DATA LIVES HERE.
 
   To add a piece:
-  1. Drop the file in public/work/motion, public/work/posters or public/work/3d.
+  1. Drop the file in public/work/motion, public/work/posters, public/work/3d or public/work/ai-motion.
      For a video, add a poster image next to it too.
   2. Add one object to `projects` at the bottom of this file.
   3. Run `npm run build` (or `bun run build`).
@@ -11,7 +11,7 @@
   See README.md for the full walkthrough.
 */
 
-export type GroupId = 'motion' | 'posters' | '3d'
+export type GroupId = 'motion' | 'posters' | '3d' | 'ai-motion'
 export type ProjectKind = 'video' | 'image'
 
 export interface Project {
@@ -53,12 +53,13 @@ export interface Group {
 
 export const groups: Group[] = [
   {
-    id: 'posters',
-    anchor: 'posters',
+    id: '3d',
+    anchor: 'three-d',
     index: '01',
-    label: 'Posters',
+    label: '3D',
     description:
-      'Campaign and social posters, from festive greetings to game-style launches, each built around one clear idea.',
+      'Campaign reels modelled in Blender and finished in After Effects, for social posts and launches.',
+    more: { label: 'More 3D works', href: 'https://www.artstation.com/black_star' },
   },
   {
     id: 'motion',
@@ -69,13 +70,19 @@ export const groups: Group[] = [
       'Short social reels and stories for Innopay and innopaybus, plus an open motion study in grey and violet.',
   },
   {
-    id: '3d',
-    anchor: 'three-d',
+    id: 'ai-motion',
+    anchor: 'ai-motion',
     index: '03',
-    label: '3D',
+    label: 'AI motion graphics',
+    description: 'AI generated videos, put together in after effects',
+  },
+  {
+    id: 'posters',
+    anchor: 'posters',
+    index: '04',
+    label: 'Posters',
     description:
-      'Campaign reels modelled in Blender and finished in After Effects, for social posts and launches.',
-    more: { label: 'More 3D works', href: 'https://www.artstation.com/black_star' },
+      'Campaign and social posters, from festive greetings to game-style launches, each built around one clear idea.',
   },
 ]
 
@@ -89,9 +96,10 @@ export const site = {
   scrollCue: 'Recent projects',
 
   nav: [
-    { label: 'Posters', href: '#posters' },
-    { label: 'Motion', href: '#motion' },
     { label: '3D', href: '#three-d' },
+    { label: 'Motion', href: '#motion' },
+    { label: 'AI Motion', href: '#ai-motion' },
+    { label: 'Posters', href: '#posters' },
     { label: 'Contact', href: '#contact' },
   ],
 
@@ -156,49 +164,104 @@ export const site = {
   ----------------------------------------------------------------------------
   PROJECTS
   Order here is the order on the page and in the lightbox.
-  Posters first, then motion, then 3D.
+  3D first, then Motion, then AI motion graphics, then Posters.
   ----------------------------------------------------------------------------
 */
 
 export const projects: Project[] = [
-  /* --------------------------------------------------------------- Posters */
+  /* -------------------------------------------------------------------- 3D */
   {
-    id: 'varn-eid-mubarak',
-    title: 'VARN — Eid Mubarak',
-    group: 'posters',
-    kind: 'image',
-    file: 'work/posters/Ramzan_Varn-01.png',
-    madeFor: 'VARN · Ramadan and Eid greeting',
+    id: 'innopay-golden-season-intro',
+    title: 'Innopay — Golden Season Intro',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/innopay-golden-season-intro.mp4',
+    poster: 'work/3d/innopay-golden-season-intro-poster.webp',
+    hasSound: true,
+    aspect: '9 / 16',
+    madeFor: 'Innopay · Golden Season campaign launch',
     description:
-      'A Ramadan and Eid greeting post with a gold crescent and hanging lanterns on burgundy.',
-    role: 'Design',
-    tools: ['After Effects', 'Photoshop'],
+      'A gold and purple gem intro for Innopay’s Golden Season campaign, built around the line “the purity of 24K gold”.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
     year: '2026',
   },
   {
-    id: 'varn-festive-post',
-    title: 'VARN — Festive Post',
-    group: 'posters',
-    kind: 'image',
-    file: 'work/posters/Varn13thStory.png',
-    madeFor: 'VARN · Festive campaign',
+    id: 'innopay-buy-gold-get-silver',
+    title: 'Innopay — Buy Gold, Get Silver',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/innopay-buy-gold-get-silver.mp4',
+    poster: 'work/3d/innopay-buy-gold-get-silver-poster.webp',
+    hasSound: true,
+    aspect: '9 / 16',
+    madeFor: 'Innopay · Golden Season campaign launch',
     description:
-      'A festive street portrait featuring the VARN goddess-print tee and a VARN bag in a moving crowd.',
-    role: 'Design',
-    tools: ['After Effects', 'Photoshop'],
+      'A Golden Season social reel that opens on gold and ends with “Buy gold get silver”.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
     year: '2026',
   },
   {
-    id: 'innopay-rewards-season',
-    title: 'Innopay — Rewards Season',
-    group: 'posters',
-    kind: 'image',
-    file: 'work/posters/Dec18_Story.png',
-    madeFor: 'Innopay · Rewards Season campaign launch',
+    id: 'innopay-reward-reveal',
+    title: 'Innopay — Reward Reveal',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/innopay-reward-reveal.mp4',
+    poster: 'work/3d/innopay-reward-reveal-poster.webp',
+    aspect: '9 / 16',
+    madeFor: 'Innopay · Golden Season campaign launch',
     description:
-      'A pixel-art road and game-style post for Innopay’s Rewards Season refer and earn campaign.',
-    role: 'Design',
-    tools: ['Photoshop', 'After Effects'],
+      'A gold shield coin reveal on a dark grid for the Innopay Golden Season rewards.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
+    year: '2026',
+  },
+  {
+    id: 'varn-logo-reveal',
+    title: 'VARN — Logo Reveal',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/varn-logo-reveal.mp4',
+    poster: 'work/3d/varn-logo-reveal-poster.webp',
+    hasSound: true,
+    aspect: '9 / 16',
+    madeFor: 'VARN · Brand and social',
+    description:
+      'A cloth reveal forms the gold VARN wordmark.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
+    year: '2026',
+  },
+  {
+    id: 'varn-mura',
+    title: 'VARN — Mura Edition',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/varn-mura.mp4',
+    poster: 'work/3d/varn-mura-poster.webp',
+    aspect: '4 / 5',
+    madeFor: 'VARN · Brand and social',
+    description:
+      'The VARN Mura Edition tee floats with clouds and a whale.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
+    year: '2026',
+  },
+  {
+    id: 'epayrent-rent-on-credit',
+    title: 'ePayRent — Rent on Credit',
+    group: '3d',
+    kind: 'video',
+    file: 'work/3d/epayrent-rent-on-credit.mp4',
+    poster: 'work/3d/epayrent-rent-on-credit-poster.webp',
+    hasSound: true,
+    aspect: '9 / 16',
+    madeFor: 'ePayRent · Credit card rent campaign',
+    description:
+      'An ePayRent promo with phone screens and a voiceover on paying rent by credit card.',
+    role: '3D and animation',
+    tools: ['Blender', 'After Effects'],
     year: '2026',
   },
 
@@ -315,99 +378,140 @@ export const projects: Project[] = [
     year: '2025',
   },
 
-  /* -------------------------------------------------------------------- 3D */
+  /* -------------------------------------------------------- AI motion graphics */
   {
-    id: 'innopay-golden-season-intro',
-    title: 'Innopay — Golden Season Intro',
-    group: '3d',
+    id: 'tshirt-campaign-01',
+    title: 'T-shirt Campaign 01',
+    group: 'ai-motion',
     kind: 'video',
-    file: 'work/3d/innopay-golden-season-intro.mp4',
-    poster: 'work/3d/innopay-golden-season-intro-poster.webp',
+    file: 'work/ai-motion/T-shirtCampaign_01.mp4',
+    poster: 'work/ai-motion/T-shirtCampaign_01-poster.webp',
+    aspect: '9 / 16',
+    madeFor: 'AI motion graphics',
+    description:
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
+    year: '2026',
+  },
+  {
+    id: 'tshirt-campaign-02',
+    title: 'T-shirt Campaign 02',
+    group: 'ai-motion',
+    kind: 'video',
+    file: 'work/ai-motion/T-shirtCampaign_02.mp4',
+    poster: 'work/ai-motion/T-shirtCampaign_02-poster.webp',
     hasSound: true,
     aspect: '9 / 16',
-    madeFor: 'Innopay · Golden Season campaign launch',
+    madeFor: 'AI motion graphics',
     description:
-      'A gold and purple gem intro for Innopay’s Golden Season campaign, built around the line “the purity of 24K gold”.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
     year: '2026',
   },
   {
-    id: 'innopay-buy-gold-get-silver',
-    title: 'Innopay — Buy Gold, Get Silver',
-    group: '3d',
+    id: 'environment-day',
+    title: 'Environment Day',
+    group: 'ai-motion',
     kind: 'video',
-    file: 'work/3d/innopay-buy-gold-get-silver.mp4',
-    poster: 'work/3d/innopay-buy-gold-get-silver-poster.webp',
+    file: 'work/ai-motion/EnvironmentDay.mp4',
+    poster: 'work/ai-motion/EnvironmentDay-poster.webp',
     hasSound: true,
     aspect: '9 / 16',
-    madeFor: 'Innopay · Golden Season campaign launch',
+    madeFor: 'AI motion graphics',
     description:
-      'A Golden Season social reel that opens on gold and ends with “Buy gold get silver”.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
     year: '2026',
   },
   {
-    id: 'innopay-reward-reveal',
-    title: 'Innopay — Reward Reveal',
-    group: '3d',
+    id: 'gift-card-campaign',
+    title: 'Gift Card Campaign',
+    group: 'ai-motion',
     kind: 'video',
-    file: 'work/3d/innopay-reward-reveal.mp4',
-    poster: 'work/3d/innopay-reward-reveal-poster.webp',
+    file: 'work/ai-motion/GiftCard-Campaign.mp4',
+    poster: 'work/ai-motion/GiftCard-Campaign-poster.webp',
     aspect: '9 / 16',
-    madeFor: 'Innopay · Golden Season campaign launch',
+    madeFor: 'AI motion graphics',
     description:
-      'A gold shield coin reveal on a dark grid for the Innopay Golden Season rewards.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
     year: '2026',
   },
   {
-    id: 'varn-logo-reveal',
-    title: 'VARN — Logo Reveal',
-    group: '3d',
+    id: 'tshirt-reel',
+    title: 'T-shirt Reel',
+    group: 'ai-motion',
     kind: 'video',
-    file: 'work/3d/varn-logo-reveal.mp4',
-    poster: 'work/3d/varn-logo-reveal-poster.webp',
+    file: 'work/ai-motion/T-shirt_Reel_.mp4',
+    poster: 'work/ai-motion/T-shirt_Reel_-poster.webp',
     hasSound: true,
     aspect: '9 / 16',
-    madeFor: 'VARN · Brand and social',
+    madeFor: 'AI motion graphics',
     description:
-      'A purple liquid form turns into the gold VARN wordmark.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
     year: '2026',
   },
   {
-    id: 'varn-mudra',
-    title: 'VARN — Mudra Edition',
-    group: '3d',
+    id: 'bus-booking-reel',
+    title: 'Bus Booking Reel',
+    group: 'ai-motion',
     kind: 'video',
-    file: 'work/3d/varn-mudra.mp4',
-    poster: 'work/3d/varn-mudra-poster.webp',
-    aspect: '4 / 5',
-    madeFor: 'VARN · Brand and social',
-    description:
-      'The VARN Mudra Edition tee floats with clouds and a whale.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
-    year: '2026',
-  },
-  {
-    id: 'epayrent-rent-on-credit',
-    title: 'ePayRent — Rent on Credit',
-    group: '3d',
-    kind: 'video',
-    file: 'work/3d/epayrent-rent-on-credit.mp4',
-    poster: 'work/3d/epayrent-rent-on-credit-poster.webp',
+    file: 'work/ai-motion/Busbooking_reel.mp4',
+    poster: 'work/ai-motion/Busbooking_reel-poster.webp',
     hasSound: true,
     aspect: '9 / 16',
-    madeFor: 'ePayRent · Credit card rent campaign',
+    madeFor: 'AI motion graphics',
     description:
-      'An ePayRent promo with phone screens and a voiceover on paying rent by credit card.',
-    role: '3D and animation',
-    tools: ['Blender', 'After Effects'],
+      'AI generated video, put together in After Effects.',
+    role: 'AI motion graphics',
+    tools: ['After Effects'],
+    year: '2026',
+  },
+
+  /* --------------------------------------------------------------- Posters */
+  {
+    id: 'varn-eid-mubarak',
+    title: 'VARN — Eid Mubarak',
+    group: 'posters',
+    kind: 'image',
+    file: 'work/posters/Ramzan_Varn-01.png',
+    madeFor: 'VARN · Ramadan and Eid greeting',
+    description:
+      'A Ramadan and Eid greeting post with a gold crescent and hanging lanterns on burgundy.',
+    role: 'Design',
+    tools: ['After Effects', 'Photoshop'],
+    year: '2026',
+  },
+  {
+    id: 'varn-festive-post',
+    title: 'VARN — Festive Post',
+    group: 'posters',
+    kind: 'image',
+    file: 'work/posters/Varn13thStory.png',
+    madeFor: 'VARN · Festive campaign',
+    description:
+      'A festive street portrait featuring the VARN goddess-print tee and a VARN bag in a moving crowd.',
+    role: 'Design',
+    tools: ['After Effects', 'Photoshop'],
+    year: '2026',
+  },
+  {
+    id: 'innopay-rewards-season',
+    title: 'Innopay — Rewards Season',
+    group: 'posters',
+    kind: 'image',
+    file: 'work/posters/Dec18_Story.png',
+    madeFor: 'Innopay · Rewards Season campaign launch',
+    description:
+      'A pixel-art road and game-style post for Innopay’s Rewards Season refer and earn campaign.',
+    role: 'Design',
+    tools: ['Photoshop', 'After Effects'],
     year: '2026',
   },
 ]

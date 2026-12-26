@@ -816,7 +816,8 @@ body::after {
 
 .grid--posters,
 .grid--motion,
-.grid--3d {
+.grid--3d,
+.grid--ai-motion {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2.25rem, 4.5vw, 4rem) clamp(1rem, 2vw, 1.9rem);
 }
@@ -950,7 +951,34 @@ body::after {
   transform: none;
 }
 
-/* 3D reels sit in portrait frames: 9:16 by default, 4:5 for the VARN Mudra
+/* AI motion graphics reels use the same portrait frame as motion reels. */
+.grid--ai-motion .piece__media {
+  aspect-ratio: var(--piece-aspect, 9 / 16);
+  padding: clamp(0.22rem, 0.5vw, 0.42rem);
+  background: var(--panel);
+}
+
+.grid--ai-motion .piece__video {
+  object-fit: contain;
+}
+
+.grid--ai-motion .piece__shade {
+  display: none;
+}
+
+.grid--ai-motion .piece__media::after {
+  border-color: rgba(218, 212, 238, 0.16);
+}
+
+.grid--ai-motion .piece:hover .piece__media::after {
+  border-color: rgba(218, 212, 238, 0.3);
+}
+
+.grid--ai-motion .piece:hover .piece__video {
+  transform: none;
+}
+
+/* 3D reels sit in portrait frames: 9:16 by default, 4:5 for the VARN Mura
    reel. A quiet mat and hairline keep dark video edges readable. */
 .grid--3d .piece__media {
   aspect-ratio: var(--piece-aspect, 9 / 16);
@@ -1792,7 +1820,8 @@ body::after {
 
   .grid--posters,
   .grid--motion,
-  .grid--3d {
+  .grid--3d,
+  .grid--ai-motion {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.25rem 1rem;
   }
@@ -1921,7 +1950,8 @@ body::after {
   }
 
   .grid--posters,
-  .grid--3d {
+  .grid--3d,
+  .grid--ai-motion {
     gap: 2rem 0.8rem;
   }
 
